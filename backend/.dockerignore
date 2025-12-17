@@ -1,0 +1,25 @@
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+venv/
+.venv/
+ENV/
+*.egg-info/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Database (will be created in container)
+*.db
+
+# Misc
+*.md
+*.log
+.env
+.env.*
+

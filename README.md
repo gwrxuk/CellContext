@@ -42,14 +42,43 @@ A comprehensive bioinformatics platform for analyzing single-cell and spatial tr
 
 ## 🚀 Quick Start
 
-### Prerequisites
+### Option 1: Docker (Recommended)
+
+**Prerequisites:** Docker and Docker Compose
+
+```bash
+# Build and start all services
+docker-compose up --build
+
+# Or run in detached mode
+docker-compose up -d --build
+```
+
+Access the application at **http://localhost**
+
+**Docker Commands:**
+```bash
+# Stop services
+docker-compose down
+
+# View logs
+docker-compose logs -f
+
+# Rebuild specific service
+docker-compose up --build backend
+docker-compose up --build frontend
+```
+
+### Option 2: Local Development
+
+**Prerequisites:**
 - Python 3.10+
 - Node.js 18+
 - npm or yarn
 
-### Installation
+**Installation:**
 
-1. **Clone and setup backend:**
+1. **Setup backend:**
 ```bash
 cd backend
 python -m venv venv
@@ -86,17 +115,19 @@ Open http://localhost:5173 in your browser
 HealthManagement/
 ├── backend/
 │   ├── main.py              # FastAPI application
-│   ├── models.py            # Database models
+│   ├── database.py          # Database models
 │   ├── routers/             # API endpoints
-│   ├── services/            # Business logic
-│   └── requirements.txt     # Python dependencies
+│   ├── requirements.txt     # Python dependencies
+│   └── Dockerfile           # Backend container
 ├── frontend/
 │   ├── src/
 │   │   ├── components/      # React components
 │   │   ├── pages/           # Page components
-│   │   ├── hooks/           # Custom hooks
 │   │   └── services/        # API services
-│   └── package.json
+│   ├── package.json
+│   ├── Dockerfile           # Frontend container
+│   └── nginx.conf           # Nginx configuration
+├── docker-compose.yml       # Container orchestration
 └── README.md
 ```
 
